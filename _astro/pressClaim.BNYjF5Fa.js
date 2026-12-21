@@ -1,0 +1,1 @@
+import{e}from"./moduleLoader.BCpnf7CG.js";const t=e("utils/press-claim/state",1,()=>({watchers:new Set}));function r(){for(const s of[...t.watchers])s()}function c(s){return t.watchers.add(s),()=>{t.watchers.delete(s)}}export{r as c,c as w};

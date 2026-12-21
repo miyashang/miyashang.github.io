@@ -1,0 +1,1 @@
+import{j as s}from"./themeProps.DuEEOChH.js";import{r as f}from"./index.DLkBFFtG.js";import{B as p}from"./Button.DVP8jO0p.js";const i=f.forwardRef(function({children:t,isIconOnly:o,...r},n){const a=t!=null&&t!==!1,m=o||!a?t:s.jsx("span",{className:"sb-btn-in",children:t});return s.jsx(p,{ref:n,isIconOnly:o,...r,children:m})});export{i as S};

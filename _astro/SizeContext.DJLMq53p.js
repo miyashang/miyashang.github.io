@@ -1,0 +1,1 @@
+import{r as i}from"./index.DLkBFFtG.js";import{o as n}from"./Text.EaOUIf7E.js";const e=n("SizeContext",1,null);e.displayName="SizeContext";function c(t,o="md"){const r=i.use(e);return t??r??o}e.Provider;export{c as u};

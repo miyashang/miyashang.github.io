@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Screenshot Beautifier — shared studio shell, tokens and primitives
+   Used by both the Kuang workspace and the IdeaSlides modes so all five tools
+   share one rounded three-column visual language.
+   ========================================================================== */
+
+.sb-app,
+.sb-ai-style-dialog {
+  --sb-bg: var(--bg);
+  --sb-panel: #ffffff;
+  --sb-ink: var(--ink);
+  --sb-muted: #5f6672;
+  --sb-subtle: #676e79;
+  --sb-line: var(--border-light);
+  --sb-soft: #f3f5f8;
+  --sb-pill: var(--dark-pill);
+  --sb-pill-ink: #ffffff;
+  --sb-accent: var(--accent-orange);
+  --sb-shadow: var(--shadow-soft);
+  --sb-input: #ffffff;
+  --sb-preview-bg: #fafafa;
+  --sb-preview-dots: #d8d6dd;
+  --sb-radius-panel: 24px;
+  --sb-radius-stage: 18px;
+  --sb-radius-control: 14px;
+}
+.sb-app[data-theme="dark"],
+body.sb-dark .sb-ai-style-dialog,
+body.sb-page.sb-dark {
+  --sb-bg: #121418;
+  --sb-panel: #1b1e24;
+  --sb-ink: #f2f4f7;
+  --sb-muted: #a0a8b4;
+  --sb-subtle: #8a93a1;
+  --sb-line: #2a2f38;
+  --sb-soft: #23272f;
+  --sb-pill: #f2f4f7;
+  --sb-pill-ink: #16181c;
+  --sb-accent: #ff8a3d;
+  --sb-shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
+  --sb-input: #23272f;
+  --sb-preview-bg: #16191e;
+  --sb-preview-dots: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Shared three-column shell ---------- */
+.studio-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 286px;
+  gap: 12px;
+  padding: 12px;
+  background: var(--sb-bg);
+}
+.studio-panel {
+  background: var(--sb-panel);
+  border-radius: var(--sb-radius-panel);
+  box-shadow: var(--sb-shadow);
+  min-height: 0;
+  min-width: 0;
+}
+.studio-panel--left {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px;
+  gap: 10px;
+}
+.studio-panel--center {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px 14px 14px;
+  gap: 10px;
+}
+.studio-panel--right {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px;
+  gap: 10px;
+}
+
+/* ---------- Shared panel heading / scrolling ---------- */
+.studio-panel-heading {
+  padding: 4px 4px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: none;
+}
+.studio-panel-heading :is(strong, h2) {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.studio-panel-heading :is(strong, h2)::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sb-accent);
+  flex: none;
+}
+.studio-panel-heading small {
+  font-size: 11px;
+  color: var(--sb-muted);
+  padding-left: 13px;
+}
+.studio-panel-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 4px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-line) transparent;
+}
+.studio-panel-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.studio-panel-scroll::-webkit-scrollbar-thumb { background: var(--sb-line); border-radius: 99px; }
+.studio-panel-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Shared canvas stage frame ---------- */
+.studio-stage-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  border-radius: var(--sb-radius-stage);
+  border: 1px solid var(--sb-line);
+  background-color: var(--sb-preview-bg);
+  background-image: radial-gradient(var(--sb-preview-dots) 1.1px, transparent 1.1px);
+  background-size: 18px 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Shared section primitive ---------- */
+.studio-section {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--sb-line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.studio-section:last-child { border-bottom: 0; }
+
+/* ---------- Accessibility primitives ---------- */
+
+/* Keyboard focus must stay visible on every shared control. */
+.sb-app :is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--sb-accent);
+  outline-offset: 2px;
+}
+.sb-app :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--sb-accent);
+  outline-offset: 2px;
+}
+.sb-app :is(input[type="text"], input[type="number"], select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--sb-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sb-accent) 20%, transparent);
+}
+.sb-app .sc-input:focus-within {
+  border-color: var(--sb-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sb-accent) 16%, transparent);
+}
+
+/* Respect users who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .sb-app *,
+  .sb-app *::before,
+  .sb-app *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Shared responsive shell ---------- */
+@media (max-width: 1240px) {
+  .studio-workspace { grid-template-columns: 280px minmax(0, 1fr) 262px; }
+}
+@media (max-width: 960px) {
+  .studio-workspace { display: flex; flex-direction: column; gap: 10px; padding: 10px; }
+  .studio-panel--center { order: 1; height: 560px; flex: none; }
+  .studio-panel--left { order: 2; }
+  .studio-panel--right { order: 3; }
+  .studio-panel-scroll { max-height: none; overflow: visible; }
+}

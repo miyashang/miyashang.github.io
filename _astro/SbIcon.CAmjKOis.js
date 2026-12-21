@@ -1,0 +1,1 @@
+import{j as o}from"./themeProps.DuEEOChH.js";import{I as c}from"./touchHitArea.stylex.DycVjJKQ.js";function x({id:s,className:r}){const n=t=>o.jsx("svg",{...t,children:o.jsx("use",{href:`#${s}`})});return o.jsx(c,{icon:n,className:r})}export{x as S};

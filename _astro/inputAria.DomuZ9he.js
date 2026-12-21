@@ -1,0 +1,1 @@
+function i(...r){const n=r.flatMap(e=>typeof e=="string"?e.trim().split(/\s+/):[]).filter(Boolean);if(n.length!==0)return Array.from(new Set(n)).join(" ")}function t(r,n=[],e){return{ariaLabelledBy:e?i(e.labelID,r):void 0,ariaDescribedBy:i(e?.describedByIDs,...n)}}export{t as g,i as j};

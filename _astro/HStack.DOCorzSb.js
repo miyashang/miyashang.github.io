@@ -1,0 +1,1 @@
+import{S as s}from"./Stack.B2YSTjnt.js";import{j as e}from"./themeProps.DuEEOChH.js";function m({ref:t,justify:r,align:i,hAlign:o,vAlign:a,...n}){return e.jsx(s,{...n,direction:"horizontal",hAlign:o??r,vAlign:a??i,ref:t})}m.displayName="HStack";export{m as H};
